@@ -1,0 +1,67 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "HelloMain",
+            "request": "launch",
+            "mainClass": "ffm_test.HelloMain",
+            "projectName": "app"
+        },
+        {
+            "type": "java",
+            "name": "TextSim",
+            "request": "launch",
+            "mainClass": "ffm_test.TextSim",
+            "projectName": "app"
+        },
+        {
+            "type": "java",
+            "name": "UpcallExample",
+            "request": "launch",
+            "mainClass": "ffm_test.UpcallExample",
+            "projectName": "app"
+        },
+        {
+            "type": "java",
+            "name": "Sim",
+            "request": "launch",
+            "mainClass": "ffm_test.Sim",
+            "projectName": "app"
+        },
+        {
+            "type": "java",
+            "name": "Demo",
+            "request": "launch",
+            "mainClass": "gtsam_test.Demo",
+            "projectName": "app",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        },
+        {
+            "type": "java",
+            "name": "Hello",
+            "request": "launch",
+            "mainClass": "ffm_test.Hello",
+            "projectName": "app",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "ffm_test.App",
+            "projectName": "app",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        }
+    ]
+}
