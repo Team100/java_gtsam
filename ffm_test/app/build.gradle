@@ -20,7 +20,6 @@ dependencies {
     testImplementation libs.junit.jupiter
 
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation "org.jfree:jfreechart:1.5.5"
     implementation "org.ejml:ejml-simple:0.44.0"
 
     // This dependency is used by the application.

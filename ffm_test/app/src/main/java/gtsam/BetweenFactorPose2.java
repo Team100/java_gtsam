@@ -10,6 +10,7 @@ import java.lang.invoke.MethodHandle;
 
 import org.team100.foreign.Lib;
 
+// TODO: make this generic
 public class BetweenFactorPose2 extends NonlinearFactor {
     private static final MethodHandle BetweenFactorPose2 = Lib.linker.downcallHandle(
             Lib.lib.findOrThrow("BetweenFactorPose2"),

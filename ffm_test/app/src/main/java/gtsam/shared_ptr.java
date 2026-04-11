@@ -28,6 +28,8 @@ public class shared_ptr<T> {
     /**
      * Instantiate T (which contains a pointer to the actual T) using
      * shared_ptr.get().
+     * 
+     * TODO: the pointer here must not be owned.
      */
     public T get() throws Throwable {
         return f.apply((MemorySegment) shared_ptr_get.invokeExact(sharedPtrPtr));
