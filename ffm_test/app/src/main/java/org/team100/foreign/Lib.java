@@ -1,5 +1,6 @@
 package org.team100.foreign;
 
+import java.io.File;
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.Linker;
@@ -12,7 +13,14 @@ public class Lib {
     // This is where the sibling project puts the library.
     // Note the two-level relative path, which is relevant when
     // running tests from vscode.
-    public static final SymbolLookup lib = SymbolLookup.libraryLookup("../../cpp_test/bin/libgtsam_wrap.so", arena);
+
+    // This is for running on my desktop.
+    // public static final SymbolLookup lib = SymbolLookup.libraryLookup(
+    // "../../cpp_test/bin/libgtsam_wrap.so", arena);
+
+    // This is for the Systemcore experiment, put everything in CWD.
+    public static final SymbolLookup lib = SymbolLookup.libraryLookup(
+                "libgtsam_wrap.so", arena);
     public static final Linker linker = Linker.nativeLinker();
 
     public static MethodHandle down(

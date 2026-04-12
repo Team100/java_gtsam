@@ -287,46 +287,52 @@ public class CustomFactorTest {
      */
     @Test
     void testMultiOptimizationNative() throws Throwable {
+        // repeat in order to run the profiler
+        for (int j = 0; j < 100; ++j) {
+        // for (int j = 0; j < 2; ++j) {
+            System.gc();
 
-        SharedNoiseModel noise_model = SharedNoiseModel.Unit(3);
+            SharedNoiseModel noise_model = SharedNoiseModel.Unit(3);
 
-        // Expectation is always the same: each pose steps 1m +x.
-        Pose2 expected = new Pose2(1, 0, 0);
+            // Expectation is always the same: each pose steps 1m +x.
+            Pose2 expected = new Pose2(1, 0, 0);
 
-        NonlinearFactorGraph factorGraph = new NonlinearFactorGraph();
-        // prior for initial pose is origin
-        factorGraph.add(PriorFactor.PriorFactorPose2(
-                new Key(0),
-                new Pose2(),
-                SharedNoiseModel.Sigmas(new Vector3(0.001, 0.001, 0.001))));
+            NonlinearFactorGraph factorGraph = new NonlinearFactorGraph();
+            // prior for initial pose is origin
+            factorGraph.add(PriorFactor.PriorFactorPose2(
+                    new Key(0),
+                    new Pose2(),
+                    SharedNoiseModel.Sigmas(new Vector3(0.001, 0.001, 0.001))));
 
-        // Create variables with bad initial values.
-        int N = 10000;
-        Values initialValues = new Values();
-        for (int i = 0; i < N; ++i) {
-            initialValues.insert(new Key(i), new Pose2(0, 0, 0));
-            if (i > 0) {
-                factorGraph.add(BetweenFactorPose2.newBetweenFactorPose2(
-                        new Key(i - 1), new Key(i), expected, noise_model));
+            // Create variables with bad initial values.
+            // int N = 50000;
+            int N = 50000;
+            Values initialValues = new Values();
+            for (int i = 0; i < N; ++i) {
+                initialValues.insert(new Key(i), new Pose2(0, 0, 0));
+                if (i > 0) {
+                    factorGraph.add(BetweenFactorPose2.newBetweenFactorPose2(
+                            new Key(i - 1), new Key(i), expected, noise_model));
+                }
             }
+
+            long t0_ns = System.nanoTime();
+
+            LevenbergMarquardtParams params = new LevenbergMarquardtParams();
+            LevenbergMarquardtOptimizer optimizer = new LevenbergMarquardtOptimizer(
+                    factorGraph, initialValues, params);
+            Values result = optimizer.optimize();
+
+            long t1_ns = System.nanoTime();
+            long et_ns = t1_ns - t0_ns;
+
+            System.out.printf("ET (ms) %f\n", (double) et_ns / 1000000);
+
+            // for (int i = 0; i < N; ++i) {
+            // Pose2 p = result.atPose2(new Key(i));
+            // System.out.printf("%d %f %f %f\n", i, p.x(), p.y(), p.theta());
+            // }
         }
-
-        long t0_ns = System.nanoTime();
-
-        LevenbergMarquardtParams params = new LevenbergMarquardtParams();
-        LevenbergMarquardtOptimizer optimizer = new LevenbergMarquardtOptimizer(
-                factorGraph, initialValues, params);
-        Values result = optimizer.optimize();
-
-        long t1_ns = System.nanoTime();
-        long et_ns = t1_ns - t0_ns;
-
-        System.out.printf("ET (ms) %f\n", (double) et_ns / 1000000);
-
-        // for (int i = 0; i < N; ++i) {
-        // Pose2 p = result.atPose2(new Key(i));
-        // System.out.printf("%d %f %f %f\n", i, p.x(), p.y(), p.theta());
-        // }
     }
 
 }

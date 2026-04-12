@@ -263,12 +263,13 @@ public class EstimateSimulateTest {
 
         Stats etStats = new Stats();
         Stats sizeStats = new Stats();
-        System.out.println();
-        System.out.println(
-                "      t,    GT X,    GT Y,  GT ROT,   EST X,   EST Y, EST ROT,   ERR X,   ERR Y, ERR ROT");
+        // System.out.println();
+        // System.out.println(
+        //         "      t,    GT X,    GT Y,  GT ROT,   EST X,   EST Y, EST ROT,   ERR X,   ERR Y, ERR ROT");
 
         // gt_theta_0 = sim.gt_theta
-        for (int i = 1; i <= 100; ++i) {
+        for (int i = 1; i <= 100000; ++i) {
+            System.gc();
             long t0_ns = System.nanoTime();
 
             // t0_us = 20000 * (i - 1)
@@ -309,9 +310,9 @@ public class EstimateSimulateTest {
             double err_y = est_y - gt_y;
             double err_theta = est_theta - gt_theta;
 
-            System.out.printf(
-                    "%7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f\n",
-                    t, gt_x, gt_y, gt_theta, est_x, est_y, est_theta, err_x, err_y, err_theta);
+            // System.out.printf(
+            //         "%7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f\n",
+            //         t, gt_x, gt_y, gt_theta, est_x, est_y, est_theta, err_x, err_y, err_theta);
 
         }
         System.out.println("ET");

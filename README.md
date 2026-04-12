@@ -183,6 +183,24 @@ The C side is built using CMake referencing the gtsam
 library (see below) by absolute path.  This certainly isn't
 the right way to do it, but OK for this experiment.  :-)
 
+The Cmake part can be done like this:
+
+```
+cmake .
+make
+```
+
+For cross compiling:
+
+* copy `cross.cmake` to cpp_test
+* edit gtsam_wrap/CMakeLists.txt to reference the cross build
+* run:
+```
+cmake . -DCMAKE_TOOLCHAIN_FILE=./cross.cmake
+make
+```
+
+
 
 ## Building GTSAM
 
@@ -204,6 +222,40 @@ cmake --build build --target check
 
 This produced the library: `./build/gtsam/libgtsam.so` used
 above.
+
+For cross compiling, I copied the toolchain file above and added the flag
+```
+-DCMAKE_TOOLCHAIN_FILE=../cross.cmake
+```
+
+
+## Running on SystemCore
+
+To keep things simple, I made a jar from ffm_test, using vscode.
+
+I copied the jar and the libraries using scp:
+```
+scp ffm_test.jar systemcore@192.168.3.45:
+scp libgtsam_wrap.so systemcore@192.168.3.45:
+scp libgtsam.so.4 systemcore@192.168.3.45:
+scp 3rdparty/metis/libmetis/libmetis-gtsam.so systemcore@192.168.3.45:
+scp 3rdparty/cephes/libcephes-gtsam.so.1 systemcore@192.168.3.45:
+
+```
+
+I checked the dependencies by running ld on the wrapper
+```
+ld libgtsam_wrap.so 
+```
+With all the libraries present, it complains only of not finding an entry point,
+which of course is fine.
+
+Then run the jar
+```
+java -jar ./ffm_test.jar
+```
+
+And you should see the simulator/estimator example output scrolling by.
 
 
 ## TODO
