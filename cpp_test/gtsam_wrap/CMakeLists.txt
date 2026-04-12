@@ -33,23 +33,22 @@ add_library(gtsam_wrap SHARED
     shared_ptr.cpp)
 
 # For my desktop
-#    target_include_directories(gtsam_wrap PUBLIC
-#    /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1
-#    /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1/build
+   target_include_directories(gtsam_wrap PUBLIC
+   /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1
+   /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1/build)
 
 # For systemcore
-    target_include_directories(gtsam_wrap PUBLIC
-    /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1
-    /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1/build
-)
+    # target_include_directories(gtsam_wrap PUBLIC
+    # /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1
+    # /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1/build)
 
 
 # For my desktop
-#target_link_libraries(gtsam_wrap 
-#    /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1/build/gtsam/libgtsam.so
-#    Eigen3::Eigen)
+target_link_libraries(gtsam_wrap 
+   /home/joel/GTSAM/BORGLAB/Release4.3a1/gtsam-4.3a1/build/gtsam/libgtsam.so
+   Eigen3::Eigen)
 
 # For systemcore
-target_link_libraries(gtsam_wrap 
-    /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1/build/gtsam/libgtsam.so
-    Eigen3::Eigen)
+# target_link_libraries(gtsam_wrap 
+#     /home/joel/GTSAM/BORGLAB/CROSS/gtsam-4.3a1/build/gtsam/libgtsam.so
+#     Eigen3::Eigen)

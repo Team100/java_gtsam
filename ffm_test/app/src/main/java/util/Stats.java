@@ -15,15 +15,18 @@ public class Stats {
      * For when the measurement is in nanoseconds, this prints mean and stddev in ms
      */
     public void nanoDump() {
-        System.out.printf("ET mean (ms) %7.5f\n", mean() / 1000000);
-        System.out.printf("ET stddev (ms) %7.5f\n", populationStdev() / 1000000);
+        System.out.printf(
+                "ET (ms) mean %7.5f stddev %7.5f\n",
+                mean() / 1000000,
+                populationStdev() / 1000000);
     }
 
     /** The raw mean and stddev */
     public void dump() {
-        System.out.printf("mean  %7.5f\n", mean());
-        System.out.printf("stddev %7.5f\n", populationStdev());
-
+        System.out.printf(
+                "mean  %7.5f stddev %7.5f\n",
+                mean(),
+                populationStdev());
     }
 
     public void update(double newValue) {
@@ -36,7 +39,13 @@ public class Stats {
         _dSquared = newDSquared;
     }
 
-    double mean() {
+    public void reset() {
+        count = 0;
+        _mean = 0;
+        _dSquared = 0;
+    }
+
+    public double mean() {
         validate();
         return _mean;
     }

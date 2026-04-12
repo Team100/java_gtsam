@@ -11,6 +11,14 @@ import util.Stats;
 
 /**
  * The contents of a test, so i can run it from the command line more easily.
+ * 
+ * On my desktop, the "update" part is about 2 ms, using a window that includes
+ * 6 variables.
+ * 
+ * On the SystemCore, the same measurement is about 2.8 ms.
+ * 
+ * In both desktop and SystemCore, this pegs one of the cpu cores, leaving the
+ * others idle.
  */
 public class App {
     public static void main(String[] args) throws Throwable {
@@ -32,13 +40,19 @@ public class App {
 
         Stats etStats = new Stats();
         Stats sizeStats = new Stats();
-        System.out.println();
-        System.out.println(
-                " t, GT X, GT Y, GT ROT, EST X, EST Y, EST ROT, ERR X, ERR Y, ERR ROT");
+        Stats loopStats = new Stats();
+
+        // System.out.println();
+        // System.out.println(
+        // " t, GT X, GT Y, GT ROT, EST X, EST Y, EST ROT, ERR X, ERR Y, ERR ROT");
 
         // gt_theta_0 = sim.gt_theta
+        long loop0 = System.nanoTime();
+        int statN = 0;
+        long statT0 = System.nanoTime();
         for (int i = 1; i <= 100000; ++i) {
-            System.gc();
+            // This takes a lot of time, 8ms (!)
+            // System.gc();
             long t0_ns = System.nanoTime();
 
             // t0_us = 20000 * (i - 1)
@@ -79,14 +93,37 @@ public class App {
             double err_y = est_y - gt_y;
             double err_theta = est_theta - gt_theta;
 
-            System.out.printf(
-                    "%7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f\n",
-                    t, gt_x, gt_y, gt_theta, est_x, est_y, est_theta, err_x, err_y, err_theta);
+            // System.out.printf(
+            // "%7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f, %7.4f\n",
+            // t, gt_x, gt_y, gt_theta, est_x, est_y, est_theta, err_x, err_y, err_theta);
 
+            long loop1 = System.nanoTime();
+            loopStats.update(loop1 - loop0);
+            loop0 = loop1;
+
+            statN++;
+            if (i % 500 == 0) {
+                long statT1 = System.nanoTime();
+                double statETS = (statT1 - statT0) / 1e9;
+                statT0 = statT1;
+                double fps = statN / statETS;
+                System.out.printf("Rate N %d ET (sec) %f FPS %f\n",
+                        statN, statETS, fps);
+
+                System.out.print("Loop ");
+                loopStats.nanoDump();
+                System.out.print("Update ");
+                etStats.nanoDump();
+                System.out.print("Result size ");
+                sizeStats.dump();
+
+                statN = 0;
+                loopStats.reset();
+                etStats.reset();
+                sizeStats.reset();
+                System.gc();
+            }
         }
-        System.out.println("ET");
-        etStats.nanoDump();
-        System.out.println("N");
-        sizeStats.dump();
+
     }
 }
